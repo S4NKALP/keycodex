@@ -80,6 +80,7 @@ local normal_mappings = {
     { '<leader>fx', ':%bd|e#|bd#<cr>', desc = 'Close except current' },
     { '<leader>ff', ':lua Snacks.picker.files()<cr>', desc = 'Find Files' },
     { '<leader>fg', ':lua Snacks.picker.grep()<cr>', desc = 'Live Grep' },
+    { '<leader>fm', desc = 'Find Marks' },
     { '<leader>fp', ':lua Snacks.picker.projects()<cr>', desc = 'Projects' },
     {
         '<leader>ct',

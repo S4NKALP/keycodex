@@ -141,6 +141,43 @@ map(
     { desc = 'Search & replace word in current line', silent = false }
 )
 
+local function show_marks()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local marks = vim.tbl_filter(function(mark)
+        return mark.mark:match("^'[a-z]$") ~= nil
+    end, vim.fn.getmarklist(bufnr))
+    vim.list_extend(marks, vim.fn.getmarklist())
+
+    if #marks == 0 then
+        vim.notify('No marks in this buffer or across files', vim.log.levels.INFO)
+        return
+    end
+
+    vim.ui.select(marks, {
+        prompt = 'Marks',
+        format_item = function(mark)
+            local path = mark.file
+            if not path or path == '' then
+                local mark_bufnr = mark.pos[1]
+                path = vim.api.nvim_buf_is_valid(mark_bufnr) and vim.api.nvim_buf_get_name(mark_bufnr) or ''
+            end
+            path = path == '' and '[No Name]' or vim.fn.fnamemodify(path, ':~:.')
+            return ('%s  %s:%d:%d'):format(mark.mark, path, mark.pos[2], mark.pos[3])
+        end,
+    }, function(mark)
+        if not mark then
+            return
+        end
+        if mark.mark:match("^'[a-z]$") and vim.api.nvim_get_current_buf() ~= bufnr then
+            vim.notify('Return to the original buffer to jump to this mark', vim.log.levels.WARN)
+            return
+        end
+        vim.cmd.normal({ '`' .. mark.mark:sub(2), bang = true })
+    end)
+end
+
+map('n', '<leader>fm', show_marks, { desc = 'Find Marks' })
+
 -- Replace word under cursor, choosing the scope with a snacks picker
 local function replace_word()
     local word = vim.fn.expand('<cword>')
