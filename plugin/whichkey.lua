@@ -144,18 +144,10 @@ local normal_mappings = {
     { '<leader>lf', ':lua Snacks.picker.lsp_references()<cr>', desc = 'Finder (References)' },
     { '<leader>lh', ':lua vim.lsp.buf.hover()<cr>', desc = 'Hover' },
     { '<leader>lj', function()
-        if vim.diagnostic.jump then
-            vim.diagnostic.jump({ count = 1 })
-        else
-            vim.diagnostic.goto_next()
-        end
+        vim.diagnostic.jump({ count = 1 })
     end, desc = 'Next Diagnostic' },
     { '<leader>lk', function()
-        if vim.diagnostic.jump then
-            vim.diagnostic.jump({ count = -1 })
-        else
-            vim.diagnostic.goto_prev()
-        end
+        vim.diagnostic.jump({ count = -1 })
     end, desc = 'Prev Diagnostic' },
     { '<leader>lo', ':lua Snacks.picker.lsp_symbols()<cr>', desc = 'Outline (Symbols)' },
     { '<leader>lp', ':lua Snacks.picker.lsp_definitions()<cr>', desc = 'Peek Definition' },
