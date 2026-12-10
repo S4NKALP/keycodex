@@ -307,8 +307,9 @@ local no_leader_mappings = {
     { '<S-Tab>', ':bprevious<cr>', desc = 'Previous Buffer' },
 
     { 'K', ':lua vim.lsp.buf.hover()<cr>', desc = 'LSP Hover' },
-    { 'Q', desc = 'Toggle multicursor (core)' },
+    { 'Q', desc = 'Record macro (default)' },
     { 'U', ':redo<cr>', desc = 'Redo' },
+    { 'gm', desc = 'Toggle multicursor (core)' },
     { 'gQ', desc = 'Restore multicursor session' },
 
     { '[', group = ' Previous' },

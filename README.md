@@ -52,7 +52,7 @@
   - **Lint on save and on insert leave**: `nvim-lint`.
   - **Treesitter**: `nvim-treesitter` highlighting + indentation for configured languages (folds via Treesitter expr).
   - **Git**: `gitsigns` (signs, inline blame), `mini.diff` overlay (`<leader>gd`), `codediff` history.
-  - **Multicursor**: Neovim 0.13 core (`Q`, `zq{motion}`, `q=` follow, `gQ`, `]C`/`[C`) — no plugin.
+  - **Multicursor**: Neovim 0.13 core via `gm` (`Q`/`zq{motion}`, `q=` follow, `gQ`, `]C`/`[C`), macros unchanged (`q`/`Q`) — no plugin.
   - **Secure env**: `.env` values are concealed except the line being edited, `<leader>et` toggles.
   - **Auto-directory**: saving `dir/new_file` creates parent folders.
   - **Paste reindent**: pasted code snaps to the surrounding indentation.
@@ -125,7 +125,7 @@ Leader is `<Space>`. Pressing `<leader>` waits for **which-key** to list everyth
 | `<leader>wn` | Write without formatting |
 | `<leader>oc` | Toggle codelens |
 | `<leader>gd` | Toggle diff overlay |
-| `Q` / `zq{motion}` / `q=` | Multicursor toggle / place by motion / follow (`gQ`, `]C`/`[C`) |
+| `gm` / `zq{motion}` / `q=` | Multicursor toggle (core) / place by motion / follow (`gQ`, `]C`/`[C`); `q`/`Q` = macros |
 | `<leader>wz` | Zen mode |
 | `<leader>t1` / `<leader>t2` | Toggle terminal |
 | `<C-hjkl>` | Move across tmux/nvim splits |
@@ -135,15 +135,16 @@ Leader is `<Space>`. Pressing `<leader>` waits for **which-key** to list everyth
 
 ## Multicursor (Neovim 0.13 core)
 
-Examples (from `:help repeat`):
+**Keys:** `gm` toggles a cursor at cursor (replaces default `Q` multicursor entry). Core commands still use `Q`/`1Q`/`2Q` under the hood in help text, but in this config use `gm`, and you can still do `1gm`/`2gm` behavior via the remap? No: we remap `gm` → `Q` in Normal mode, so use `gm` to toggle; force add/remove is easier via `:normal! 1Q`/`2Q` if needed, or just use `gm`. (`Q`/`q` remain macros.)
 
-- Toggle at cursor: `Q` (add). Force: `1Q` add, `2Q` remove.
-- Place by motion: `zqw` (words), `zq*`/`zqgn` (matches), `zqj`/`zq+` style via motion. Visual limit: select range then `zq{motion}` (or `{Visual}zq...`), lines: `{Visual}Q` or `vipzqj`.
-- Paragraph words: `vipzqw`. Each match of word under cursor: `zq*` then edit (e.g. `ciw`).
-- Follow mode (replay cursor-relative motions per cursor): `q=` toggle, `1q=` on, `2q=` off. Cursors on same pos merge.
-- Jump between cursors: `]C` / `[C`. Restore last session: `gQ`. Clear buffer: `CTRL-L`. Number in session: `g<C-A>` (with `[count]` start).
-- Mouse: `<C-LeftMouse>` toggles cursor at click.
-- Notes: undo is atomic across cursors; registers per-cursor joined on exit (implicit clipboard can update on exit). Folds ignored in replay; time-travel undo/reload clears cursors.
+Examples:
+
+- Toggle at cursor: `gm`. Place by motion: `zqw`, `zq*`/`zqgn`, etc. Visual: select then `zq{motion}`, or lines `{Visual}Q`/`vipzqj`.
+- Paragraph words: `vipzqw`. Match under cursor: `zq*` then edit (e.g. `ciw`).
+- Follow mode: `q=` toggle (`1q=` on, `2q=` off). Duplicates merge.
+- Jump: `]C` / `[C`. Restore: `gQ`. Clear: `CTRL-L`. Number: `g<C-A>`.
+- Mouse: `<C-LeftMouse>` toggles. Macros unchanged: `q` record, `Q` record to uppercase register.
+- Notes: atomic undo, per-cursor registers joined on exit, folds ignored, time-travel undo/reload clears.
 
 ---
 

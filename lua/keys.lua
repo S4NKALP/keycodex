@@ -119,6 +119,9 @@ for _, mode in ipairs(modes) do
     end
 end
 
+-- Multicursor (core): use gm to avoid clobbering macro q/Q
+map('n', 'gm', 'Q', { remap = true, desc = 'Toggle multicursor' })
+
 -- Go to Beginning or End of line
 map({ 'n', 'v' }, 'H', '_^', { desc = 'Move to the beginning of the line' })
 map({ 'n', 'v' }, 'L', '$', { desc = 'Move to the end of the line' })
