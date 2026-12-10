@@ -1,6 +1,4 @@
 add({
-    -- core `vim.async` only lands in 0.13; on 0.12 the plugin falls back to this
-    'lewis6991/async.nvim',
     'ThePrimeagen/refactoring.nvim',
 })
 
