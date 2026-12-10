@@ -50,8 +50,9 @@
   - **Completion**: `blink.cmp` with Rust fuzzy matcher, LSP/path/snippet/buffer sources.
   - **Format on save**: `conform.nvim`; toggle with `<leader>tf`, skip with `<leader>wn`.
   - **Lint on save and on insert leave**: `nvim-lint`.
-  - **Treesitter**: `nvim-treesitter` highlighting + indentation for configured languages.
+  - **Treesitter**: `nvim-treesitter` highlighting + indentation for configured languages (folds via Treesitter expr).
   - **Git**: `gitsigns` (signs, inline blame), `mini.diff` overlay (`<leader>gd`), `codediff` history.
+  - **Multicursor**: Neovim 0.13 core (`Q`, `zq{motion}`, `q=` follow, `gQ`, `]C`/`[C`) — no plugin.
   - **Secure env**: `.env` values are concealed except the line being edited, `<leader>et` toggles.
   - **Auto-directory**: saving `dir/new_file` creates parent folders.
   - **Paste reindent**: pasted code snaps to the surrounding indentation.
@@ -124,10 +125,25 @@ Leader is `<Space>`. Pressing `<leader>` waits for **which-key** to list everyth
 | `<leader>wn` | Write without formatting |
 | `<leader>oc` | Toggle codelens |
 | `<leader>gd` | Toggle diff overlay |
+| `Q` / `zq{motion}` / `q=` | Multicursor toggle / place by motion / follow (`gQ`, `]C`/`[C`) |
 | `<leader>wz` | Zen mode |
 | `<leader>t1` / `<leader>t2` | Toggle terminal |
 | `<C-hjkl>` | Move across tmux/nvim splits |
 | `<C-\>` | Previous pane |
+
+---
+
+## Multicursor (Neovim 0.13 core)
+
+Examples (from `:help repeat`):
+
+- Toggle at cursor: `Q` (add). Force: `1Q` add, `2Q` remove.
+- Place by motion: `zqw` (words), `zq*`/`zqgn` (matches), `zqj`/`zq+` style via motion. Visual limit: select range then `zq{motion}` (or `{Visual}zq...`), lines: `{Visual}Q` or `vipzqj`.
+- Paragraph words: `vipzqw`. Each match of word under cursor: `zq*` then edit (e.g. `ciw`).
+- Follow mode (replay cursor-relative motions per cursor): `q=` toggle, `1q=` on, `2q=` off. Cursors on same pos merge.
+- Jump between cursors: `]C` / `[C`. Restore last session: `gQ`. Clear buffer: `CTRL-L`. Number in session: `g<C-A>` (with `[count]` start).
+- Mouse: `<C-LeftMouse>` toggles cursor at click.
+- Notes: undo is atomic across cursors; registers per-cursor joined on exit (implicit clipboard can update on exit). Folds ignored in replay; time-travel undo/reload clears cursors.
 
 ---
 

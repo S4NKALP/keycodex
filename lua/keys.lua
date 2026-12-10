@@ -105,8 +105,9 @@ map('n', '<leader>re', ':%s/<C-R><C-W>/', { desc = 'Shortcut to replace current 
 
 -- toggle inlay hints
 vim.keymap.set('n', '<leader>th', function()
-    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-end)
+    local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+    vim.lsp.inlay_hint.enable(not enabled, { bufnr = 0 })
+end, { desc = 'Toggle Inlay Hints' })
 
 -- No arrow navigation
 local modes = { 'n', 'v', 'i' }

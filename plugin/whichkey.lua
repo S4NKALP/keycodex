@@ -143,8 +143,20 @@ local normal_mappings = {
     { '<leader>ld', ':lua Snacks.picker.lsp_definitions()<cr>', desc = 'Goto Definition' },
     { '<leader>lf', ':lua Snacks.picker.lsp_references()<cr>', desc = 'Finder (References)' },
     { '<leader>lh', ':lua vim.lsp.buf.hover()<cr>', desc = 'Hover' },
-    { '<leader>lj', ':lua vim.diagnostic.goto_next()<cr>', desc = 'Next Diagnostic' },
-    { '<leader>lk', ':lua vim.diagnostic.goto_prev()<cr>', desc = 'Prev Diagnostic' },
+    { '<leader>lj', function()
+        if vim.diagnostic.jump then
+            vim.diagnostic.jump({ count = 1 })
+        else
+            vim.diagnostic.goto_next()
+        end
+    end, desc = 'Next Diagnostic' },
+    { '<leader>lk', function()
+        if vim.diagnostic.jump then
+            vim.diagnostic.jump({ count = -1 })
+        else
+            vim.diagnostic.goto_prev()
+        end
+    end, desc = 'Prev Diagnostic' },
     { '<leader>lo', ':lua Snacks.picker.lsp_symbols()<cr>', desc = 'Outline (Symbols)' },
     { '<leader>lp', ':lua Snacks.picker.lsp_definitions()<cr>', desc = 'Peek Definition' },
     { '<leader>lt', ':lua Snacks.picker.lsp_type_definitions()<cr>', desc = 'Goto Type Definition' },
@@ -295,18 +307,23 @@ local no_leader_mappings = {
     { '<S-Tab>', ':bprevious<cr>', desc = 'Previous Buffer' },
 
     { 'K', ':lua vim.lsp.buf.hover()<cr>', desc = 'LSP Hover' },
-    { 'Q', ':qall!<cr>', desc = 'Force Quit!' },
+    { 'Q', desc = 'Toggle multicursor (core)' },
     { 'U', ':redo<cr>', desc = 'Redo' },
+    { 'gQ', desc = 'Restore multicursor session' },
 
     { '[', group = ' Previous' },
+    { '[C', desc = 'Prev multicursor' },
     { '[g', ':Gitsigns prev_hunk<cr>', desc = 'Git Hunk' },
     { '[o', group = 'Textobjects' },
 
     { ']', group = ' Next' },
+    { ']C', desc = 'Next multicursor' },
     { ']g', ':Gitsigns next_hunk<cr>', desc = 'Git Hunk' },
     { ']o', group = 'Textobjects' },
 
     { 'gd', ':lua Snacks.picker.lsp_definitions()<cr>', desc = 'Goto Definition' },
+    { 'zq', desc = 'Place cursors by motion (core)' },
+    { 'q=', desc = 'Toggle follow cursors (core)' },
 }
 
 wk.add(normal_mappings)

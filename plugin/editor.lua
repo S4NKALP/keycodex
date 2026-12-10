@@ -4,22 +4,13 @@ add({
     'rafamadriz/friendly-snippets',
     'numToStr/Navigator.nvim', -- navigator
     'm4xshen/hardtime.nvim', -- workflow
-    'mg979/vim-visual-multi', -- multiple cursors
     'NMAC427/guess-indent.nvim', -- auto-detect tab/space indentation
     'kevinhwang91/nvim-hlslens',
     'abecodes/tabout.nvim',
 })
 
-vim.g.VM_maps = {
-    ['Find Under'] = '<M-d>', -- Alt + d | Select word under cursor and start multi-cursor
-    ['Find Subword Under'] = '<M-d>', -- Alt + d | Select subword under cursor
-    ['Select All'] = '<C-M-d>', -- Ctrl + Alt + d | Select all occurrences in the buffer
-    ['Add Cursor Down'] = '<C-M-j>', -- Ctrl + Alt + j | Add a cursor on the line below
-    ['Add Cursor Up'] = '<C-M-k>', -- Ctrl + Alt + k | Add a cursor on the line above
-}
-
 require('guess-indent').setup({})
-require('hlslens').setup()
+require('hlslens').setup({})
 require('tabout').setup({})
 require('hardtime').setup({})
 require('blink.cmp').setup({

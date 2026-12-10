@@ -44,8 +44,15 @@ local options = {
     -- Window
     splitright = true,
     splitbelow = true,
+    splitkeep = 'screen', -- Neovim 0.9+: keep text stable when splitting
     title = true,
+    smoothscroll = true, -- Neovim 0.10+: smoother scroll with wrapped lines
+    inccommand = 'split', -- preview :substitute live in split (Neovim 0.11+)
 }
+-- Neovim 0.11+: default rounded borders for floats (can be overridden per plugin)
+if vim.fn.exists('&winborder') == 1 then
+    vim.o.winborder = 'rounded'
+end
 
 for k, v in pairs(options) do
     vim.opt[k] = v

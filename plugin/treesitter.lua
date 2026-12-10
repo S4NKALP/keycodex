@@ -34,6 +34,11 @@ vim.api.nvim_create_autocmd('FileType', {
 
         -- Treesitter indentation
         vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+
+        -- Treesitter folding (Neovim 0.10+)
+        vim.wo.foldmethod = 'expr'
+        vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.wo.foldenable = false
     end,
 })
 
