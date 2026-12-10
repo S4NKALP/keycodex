@@ -135,16 +135,18 @@ Leader is `<Space>`. Pressing `<leader>` waits for **which-key** to list everyth
 
 ## Multicursor (Neovim 0.13 core)
 
-**Keys:** `gm` toggles a cursor at cursor (replaces default `Q` multicursor entry). Core commands still use `Q`/`1Q`/`2Q` under the hood in help text, but in this config use `gm`, and you can still do `1gm`/`2gm` behavior via the remap? No: we remap `gm` → `Q` in Normal mode, so use `gm` to toggle; force add/remove is easier via `:normal! 1Q`/`2Q` if needed, or just use `gm`. (`Q`/`q` remain macros.)
+**Keys:** `gm` toggles a cursor (mapped to core `Q`). Macros: `q`/`Q` unchanged.
 
-Examples:
+**VSCode-like recipes:**
+- **Select all occurrences (like Ctrl+Shift+L / Select All Occurrences):** cursor on word → `zq*` → edit once (e.g. `ciwnew<Esc>`).
+- **Add cursors manually (like Ctrl+D stepwise):** move to each spot → `gm` to toggle/add. Or `<C-LeftMouse>` click to add.
+- **Column/lines feel:** select lines in Visual Line (`V`) then use motions per need; for word-by-word in paragraph `vipzqw`. For quick column edits, Visual Block (`Ctrl-V`) is often faster.
+- **Edit:** type or run edits (`ciw`, `cw`, `A`, `I`, `x`, …) — cascades to all cursors. Undo/redo `u`/`<C-r>` is atomic.
+- **Clear all:** `CTRL-L`. Jump between cursors: `]C` / `[C`. Restore last session: `gQ`.
+- **Follow mode (rare):** `q=` toggle; cursor-relative motions replay per cursor. Usually leave off.
+- **Number column:** place cursors → `g<C-A>`.
 
-- Toggle at cursor: `gm`. Place by motion: `zqw`, `zq*`/`zqgn`, etc. Visual: select then `zq{motion}`, or lines `{Visual}Q`/`vipzqj`.
-- Paragraph words: `vipzqw`. Match under cursor: `zq*` then edit (e.g. `ciw`).
-- Follow mode: `q=` toggle (`1q=` on, `2q=` off). Duplicates merge.
-- Jump: `]C` / `[C`. Restore: `gQ`. Clear: `CTRL-L`. Number: `g<C-A>`.
-- Mouse: `<C-LeftMouse>` toggles. Macros unchanged: `q` record, `Q` record to uppercase register.
-- Notes: atomic undo, per-cursor registers joined on exit, folds ignored, time-travel undo/reload clears.
+Notes: per-cursor registers joined on exit (implicit clipboard may update on exit), folds ignored in replay, time-travel undo/reload clears cursors.
 
 ---
 
